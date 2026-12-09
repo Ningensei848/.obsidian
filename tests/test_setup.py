@@ -90,8 +90,8 @@ class SetupTests(unittest.TestCase):
         self.assertNotIn("copy-document-as-html", enabled)
         self.assertFalse((ROOT / "plugins" / "copy-document-as-html").exists())
         self.assertFalse((ROOT / "plugins" / "obsidian-external-file-embed-and-link").exists())
-        self.assertIn("external-file-embed-and-link", enabled)
-        for plugin_id in enabled:
+        self.assertNotIn("external-file-embed-and-link", enabled)
+        for plugin_id in [*enabled, "external-file-embed-and-link"]:
             directory = config / "plugins" / plugin_id
             self.assertEqual(json.loads(files[directory / "manifest.json"][0])["id"], plugin_id)
             self.assertTrue(files[directory / "main.js"][0])

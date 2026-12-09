@@ -120,3 +120,19 @@ py -3 -B -m unittest discover -s tests
 ## サードパーティプラグイン
 
 全件を利用する場合の最低 Obsidian バージョンは **1.13.3**。
+
+上流の安定版と配布ファイルの SHA-256 を確認した日付は **2026-12-09**。プレリリースは対象外。
+
+| プラグイン | 同梱版 | セットアップ時に有効化 |
+| --- | --- | --- |
+| Git | [2.44.0](https://github.com/Vinzent03/obsidian-git/releases/tag/2.44.0) | はい |
+| Front Matter Title | [4.4.2](https://github.com/snezhig/obsidian-front-matter-title/releases/tag/4.4.2) | はい |
+| Omnisearch | [1.32.0](https://github.com/scambier/obsidian-omnisearch/releases/tag/1.32.0) | はい |
+| Recent Files | [1.7.10](https://github.com/tgrosinger/recent-files-obsidian/releases/tag/1.7.10) | はい |
+| Advanced Tables | [0.23.2](https://github.com/tgrosinger/advanced-tables-obsidian/releases/tag/0.23.2) | はい |
+| Templater | [2.27.0](https://github.com/SilentVoid13/Templater/releases/tag/2.27.0) | はい |
+| External File Embed and Link | [1.5.9](https://github.com/oylbin/obsidian-external-file-embed-and-link/releases/tag/1.5.9) | いいえ |
+
+External File Embed and Link は、有効化すると端末内でループバック HTTP サーバーを起動し、Vault 外のローカルファイルも扱うため、初期有効化一覧から外している。既存の Vault ですでに有効な場合は、コミュニティプラグイン設定から無効化できる。閉域の職場端末では無効を推奨する。
+
+Omnisearch の HTTP API は既定で無効。閉域端末では無効のまま使う。Git の接続先は許可された組織内リモートを使い、接続先のない Vault では起動時 pull を無効にする。Templater のシステムコマンドや起動時テンプレートは必要な場合だけ有効にし、信頼できるテンプレートを使用する。
